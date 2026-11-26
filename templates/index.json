@@ -12,8 +12,8 @@
     "home_hero": {
       "type": "tcg-home-hero",
       "settings": {
-        "bg_image": "shopify://shop_images/Futuristic_vault_with_display_sh__ec2a0e17_2K.jpg",
-        "bg_image_mobile": "shopify://shop_images/Futuristic_vault_with_display_sh__21a1e5ae.jpg",
+        "bg_image": "shopify://shop_images/c79a7aeb-9c71-4caf-a33b-c850cad27625.png",
+        "bg_image_mobile": "shopify://shop_images/WhatsApp_Image_2026-11-19_at_10.50.27_PM_1.jpg",
         "bg_video_url": "",
         "overlay_opacity": 52,
         "show_glows": true,
@@ -31,7 +31,9 @@
         "show_stars": true,
         "stars_text": "Trusted at card shows every weekend",
         "art_alt": "TCG HITZ vending machine",
-        "show_logo": true
+        "show_logo": true,
+        "logo_image": "shopify://shop_images/Untitled_design_1.png",
+        "hide_parallax": false
       }
     },
     "home_strip": {
@@ -79,7 +81,8 @@
         "tagline": "COLLECT  ✦  TRADE  ✦  RIP  ✦  REPEAT",
         "animate": true,
         "speed": "normal",
-        "overlap": true
+        "overlap": true,
+        "hide_parallax": false
       }
     },
     "home_categories": {
@@ -115,26 +118,6 @@
             "link": "shopify://collections/graded-slabs"
           }
         },
-        "c4": {
-          "type": "category",
-          "settings": {
-            "fallback": "trading",
-            "title": "TRADING CARDS",
-            "text": "Explore trading-card products and accessories available in the store.",
-            "label": "EXPLORE TRADING CARDS",
-            "link": "shopify://collections/trading-cards-all-singles"
-          }
-        },
-        "c5": {
-          "type": "category",
-          "settings": {
-            "fallback": "merch",
-            "title": "MERCHANDISE",
-            "text": "Explore apparel, accessories, and collectibles from TCG HITZ.",
-            "label": "SHOP MERCHANDISE",
-            "link": "shopify://pages/merchandise"
-          }
-        },
         "c6": {
           "type": "category",
           "settings": {
@@ -150,16 +133,15 @@
         "c1",
         "c2",
         "c3",
-        "c4",
-        "c5",
         "c6"
       ],
       "settings": {
         "glow": "left-purple",
         "eyebrow": "EXPLORE THE COLLECTION",
         "heading": "FIND YOUR NEXT FAVORITE.",
-        "cols_desktop": 5,
-        "show_arrows": true
+        "cols_desktop": 4,
+        "show_arrows": true,
+        "hide_parallax": false
       }
     },
     "home_featured": {
@@ -174,21 +156,6 @@
             "tone": "pink",
             "meta": "POKÉMON · SINGLE CARD",
             "title": "Umbreon VMAX — Alternate Art",
-            "desc": "",
-            "price": "$24.00",
-            "link": "",
-            "glow": "auto"
-          }
-        },
-        "card2": {
-          "type": "card",
-          "settings": {
-            "product": "",
-            "fallback": "p-booster",
-            "badge": "In Stock",
-            "tone": "success",
-            "meta": "POKÉMON · SEALED PRODUCT",
-            "title": "Pokémon Booster Box",
             "desc": "",
             "price": "$24.00",
             "link": "",
@@ -288,7 +255,6 @@
       },
       "block_order": [
         "card1",
-        "card2",
         "card3",
         "card4",
         "card5",
@@ -308,13 +274,15 @@
         "limit": 8,
         "show_desc": false,
         "anchor": "",
+        "per_row": "4",
         "center_rows": false,
         "center_heading": false,
         "card_note": "",
         "view_label": "View Product",
         "show_glow": false,
         "padding": "normal",
-        "show_samples": true
+        "show_samples": true,
+        "hide_parallax": false
       }
     },
     "home_mystery": {
@@ -331,7 +299,8 @@
         "btn1_label": "SHOP MYSTERY PACKS",
         "btn1_link": "shopify://collections/mystery",
         "btn2_label": "EXPLORE ALL COLLECTIBLES",
-        "btn2_link": "shopify://collections"
+        "btn2_link": "shopify://collections",
+        "hide_parallax": false
       }
     },
     "home_vending": {
@@ -377,7 +346,8 @@
         "btn1_label": "EXPLORE VENDING MACHINES",
         "btn1_link": "shopify://pages/vending-machines",
         "btn2_label": "VIEW AVAILABLE MODELS",
-        "btn2_link": "/pages/vending-machines#machines"
+        "btn2_link": "/pages/vending-machines#machines",
+        "hide_parallax": false
       }
     },
     "home_merch": {
@@ -394,13 +364,15 @@
         "limit": 4,
         "show_desc": true,
         "anchor": "",
+        "per_row": "4",
         "center_rows": false,
         "center_heading": false,
         "card_note": "",
         "view_label": "View Product",
         "show_glow": true,
         "padding": "tight",
-        "show_samples": true
+        "show_samples": true,
+        "hide_parallax": false
       }
     },
     "home_why": {
@@ -444,7 +416,8 @@
         "space_top": "normal",
         "eyebrow": "THE TCG HITZ EXPERIENCE",
         "heading": "WHY SHOP TCG HITZ?",
-        "text": "From trading cards to collectibles and vending machines, explore more of what makes collecting exciting."
+        "text": "From trading cards to collectibles and vending machines, explore more of what makes collecting exciting.",
+        "hide_parallax": false
       }
     },
     "home_cta": {
@@ -461,7 +434,8 @@
         "btn1_label": "EXPLORE THE STORE",
         "btn1_link": "/collections/all",
         "btn2_label": "EXPLORE VENDING MACHINES",
-        "btn2_link": "/pages/vending-machines"
+        "btn2_link": "/pages/vending-machines",
+        "hide_parallax": false
       }
     },
     "home_gallery": {
@@ -598,7 +572,8 @@
         "btn_label": "",
         "btn_link": "/collections/all",
         "motion": "drift",
-        "speed": "normal"
+        "speed": "normal",
+        "hide_parallax": false
       }
     },
     "home_community": {
@@ -612,7 +587,8 @@
         "text": "Get updates on new arrivals, collectible drops, and store news.",
         "placeholder": "Type your email address ...",
         "button_label": "Subscribe",
-        "success_text": "You're in! Welcome to the TCG HITZ community."
+        "success_text": "You're in! Welcome to the TCG HITZ community.",
+        "hide_parallax": false
       }
     }
   },

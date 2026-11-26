@@ -43,6 +43,7 @@
       ],
       "settings": {
         "show_logo": true,
+        "logo": "shopify://shop_images/Untitled_design_1.png",
         "blurb": "Trading cards, collectibles, merchandise, and vending machines—all in one place.",
         "facebook": "",
         "x": "",
@@ -56,7 +57,8 @@
         "address": "Skate Plaza in Coeur d’Alene, Idaho",
         "copyright": "TCG HITZ. All rights reserved.",
         "legal_links": "Privacy|/policies/privacy-policy\nCookies Policy|/policies/privacy-policy",
-        "legal": "Pokémon, Magic and One Piece are trademarks of their respective owners. TCG HITZ is an independent reseller."
+        "legal": "Pokémon, Magic and One Piece are trademarks of their respective owners. TCG HITZ is an independent reseller.",
+        "hide_parallax": false
       }
     }
   },

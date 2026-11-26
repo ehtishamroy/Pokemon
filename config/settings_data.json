@@ -9,10 +9,10 @@
  */
 {
   "current": {
-    "logo": "shopify://shop_images/logo.png",
-    "logo_height": 65,
+    "logo": "shopify://shop_images/Untitled_design_1_1295d3b0-ed0e-4793-af06-f5fd432865f1.png",
+    "logo_height": 78,
     "logo_height_mobile": 38,
-    "favicon": "shopify://shop_images/logo.png",
+    "favicon": "shopify://shop_images/Untitled_design_1_1295d3b0-ed0e-4793-af06-f5fd432865f1.png",
     "page_text_color": "{{ settings.color_palette.foreground }}",
     "type_body_font": "inter_n4",
     "type_subheading_font": "inter_n5",
@@ -104,10 +104,18 @@
     "variant_button_border_width": 1,
     "variant_button_radius": 14,
     "variant_button_width": "equal-width-buttons",
-    "content_for_index": [],
     "tcg_live_bg": true,
     "tcg_live_bg_intensity": "subtle",
-    "tcg_live_bg_lightning": true,
+    "tcg_live_bg_lightning": false,
+    "tcg_px_image": "shopify://shop_images/c79a7aeb-9c71-4caf-a33b-c850cad27625.png",
+    "tcg_px_image_mobile": "shopify://shop_images/WhatsApp_Image_2026-11-19_at_10.50.27_PM_1.jpg",
+    "sections": {
+      "tcg-cart-drawer": {
+        "type": "tcg-cart-drawer",
+        "settings": {}
+      }
+    },
+    "content_for_index": [],
     "color_palette": {
       "background": "#06070F",
       "foreground": "#F3F5FA",
