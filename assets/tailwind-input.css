@@ -644,6 +644,11 @@
   .hz-rail-btn { display: flex; width: 42px; height: 42px; align-items: center; justify-content: center; border-radius: 999px; background: rgba(255,255,255,.06); color: #fff; transition: background-color .2s, opacity .2s; }
   .hz-rail-btn:hover:not([disabled]) { background: rgba(37,99,255,.3); }
   .hz-rail-btn[disabled] { opacity: .35; cursor: default; }
+  /* Browse by set rows (sections/tcg-set-rows.liquid): ~1¼ cards on phones, then 2, 3, and the section's desktop count */
+  .hz-set-rail { --hz-cols: 1.25; }
+  @media (min-width: 640px) { .hz-set-rail { --hz-cols: 2.3; } }
+  @media (min-width: 900px) { .hz-set-rail { --hz-cols: 3; } }
+  @media (min-width: 1200px) { .hz-set-rail { --hz-cols: var(--hz-desktop, 4); } }
 
   /* ---------------------------------------------------------------------
      Homepage motion: hover effects, idle float, fade-in on scroll

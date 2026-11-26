@@ -44,6 +44,14 @@
             "link": "shopify://collections/graded-slabs"
           }
         },
+        "mega_commons": {
+          "type": "mega_item",
+          "settings": {
+            "title": "Commons",
+            "subtitle": "Bulk cards, sorted by set",
+            "link": "shopify://collections/commons"
+          }
+        },
         "mega_sealed": {
           "type": "mega_item",
           "settings": {
@@ -110,6 +118,7 @@
         "mega_mystery",
         "mega_singles",
         "mega_slabs",
+        "mega_commons",
         "mega_sealed",
         "mega_item_6JFMn6",
         "nav_mystery",
