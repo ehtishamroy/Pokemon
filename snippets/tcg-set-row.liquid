@@ -1,0 +1,27 @@
+{%- comment -%}
+  One "Browse by set" row (sections/tcg-set-rows.liquid): set name + card count + "View all"
+  link and arrow buttons, then a horizontal scroll-snap rail of cards. Swipe on phones; the
+  arrows (assets/tcg.js → initHzRail) show on desktop only when the row overflows.
+  Params: title, count (optional), count_label, link, link_label, cards (rendered
+  .hz-rail__item elements), cols (cards visible on desktop), uid, attrs (block.shopify_attributes).
+{%- endcomment -%}
+<div class="relative flex flex-col gap-[16px] md:gap-[20px]" data-hz-rail-root {{ attrs }}>
+  <div class="flex items-end justify-between gap-[16px]" data-hz-reveal>
+    <div class="flex min-w-0 flex-col gap-[4px]">
+      <h3 class="font-display text-[22px] uppercase leading-[1.15] text-white md:text-[28px]">{{ title }}</h3>
+      {%- if count != blank -%}{%- assign c_label = count_label | default: 'cards' -%}{%- if count == 1 -%}{%- assign c_label = c_label | remove_last: 's' -%}{%- endif -%}<p class="text-[13px] font-medium text-hz-cool">{{ count }} {{ c_label }}</p>{%- endif -%}
+    </div>
+    <div class="flex shrink-0 items-center gap-[10px]">
+      <div class="hidden items-center gap-[10px] md:flex" data-hz-rail-nav>
+        <button type="button" data-hz-rail-prev class="hz-rail-btn tcg-gb [--bw:1px]" aria-label="Previous cards in {{ title | escape }}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" data-hz-rail-next class="hz-rail-btn tcg-gb [--bw:1px]" aria-label="Next cards in {{ title | escape }}"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5 13 10l-5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      {%- if link != blank -%}
+        <a href="{{ link }}" class="hz-set-link flex items-center gap-[6px] whitespace-nowrap rounded-full tcg-gb [--bw:1px] bg-white/[0.06] px-[14px] py-[9px] text-[13px] font-bold uppercase text-white transition hover:bg-hz-electric/30">{{ link_label | default: 'View all' }}{% render 'tcg-home-arrow', px: 14 %}<span class="sr-only"> {{ title }}</span></a>
+      {%- endif -%}
+    </div>
+  </div>
+  <div class="hz-rail hz-set-rail -my-[14px] flex w-full gap-[16px] py-[14px]" style="--hz-desktop: {{ cols | default: 4 }};" data-hz-rail tabindex="0" role="region" aria-label="{{ title | escape }}">
+    {{ cards }}
+  </div>
+</div>

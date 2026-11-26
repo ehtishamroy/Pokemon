@@ -1,0 +1,238 @@
+{%- if section.settings.hide_parallax -%}<span hidden data-hz-px-off></span>{%- endif -%}
+{% comment %}
+  TCG Hitz — Browse by set. One horizontal row of cards per set; shoppers scroll / swipe
+  through each row (arrows on desktop: assets/tcg.js → data-hz-rail, styles .hz-rail in
+  assets/tailwind-input.css). Cards are snippets/tcg-home-card.liquid.
+
+  "Automatic" mode groups this page's collection (or the collection picked below) by set.
+  The set is the product's Vendor, which SortSwift fills in for every scanned card, so a new
+  set gets its own row by itself. Optional "Sets to show first" list (one exact set name per
+  line) controls the order. Reads the first 250 cards of the collection; only shown on page 1
+  and hidden while shoppers have filters applied (the grid below already narrows down then).
+  "View all" uses the Search & Discovery "Set" (Vendor) filter when it exists, else Shopify's
+  built-in vendor page.
+
+  "Hand-picked rows" mode shows one row per "Set row" block (a collection each).
+  Rows without cards are hidden from shoppers and show a hint in the theme editor.
+{% endcomment %}
+
+{%- liquid
+  assign mode = section.settings.mode | default: 'auto'
+  assign per_row = section.settings.per_row | default: 12
+  assign max_rows = section.settings.max_rows | default: 6
+  assign cols = section.settings.cols | default: 4
+  assign view_all_label = section.settings.view_all_label | default: 'View all'
+  assign src = section.settings.collection
+  if src == blank
+    assign src = collection
+  endif
+  assign is_current = false
+  if collection != blank and src != blank and src.handle == collection.handle
+    assign is_current = true
+  endif
+
+  assign filtering = false
+  if is_current
+    for f in collection.filters
+      if f.active_values.size > 0
+        assign filtering = true
+      elsif f.type == 'price_range' and f.min_value.value != blank
+        assign filtering = true
+      elsif f.type == 'price_range' and f.max_value.value != blank
+        assign filtering = true
+      endif
+    endfor
+  endif
+
+  assign vendor_filter = false
+  if is_current
+    for f in collection.filters
+      if f.param_name == 'filter.p.vendor'
+        assign vendor_filter = true
+      endif
+    endfor
+  endif
+
+  if section.settings.padding == 'tight'
+    assign pad_class = 'pb-[36px] pt-[20px] md:pb-[56px]'
+  else
+    assign pad_class = 'py-[36px] md:py-[64px] xl:py-[80px]'
+  endif
+-%}
+
+{%- capture rows_html -%}
+  {%- if mode == 'auto' -%}
+    {%- if src != blank and src.products_count > 0 -%}
+      {%- paginate src.products by 250 -%}
+        {%- unless paginate.current_page > 1 or filtering -%}
+          {%- liquid
+            assign all_cards = src.products
+            assign vendors = all_cards | map: 'vendor' | uniq | compact
+
+            comment
+              Order: "Sets to show first" (exact names, one per line), then (optionally) every
+              other set, most cards first. Sort key = 100000 - count so a plain sort puts big sets first.
+            endcomment
+            assign keyed = ''
+            for v in vendors
+              if v == blank
+                continue
+              endif
+              assign n = all_cards | where: 'vendor', v | size
+              assign key = 100000 | minus: n
+              assign keyed = keyed | append: key | append: '~~' | append: v | append: '^^'
+            endfor
+            assign by_size = keyed | split: '^^' | sort
+
+            assign ordered = ''
+            assign wanted = section.settings.featured_sets | newline_to_br | split: '<br />'
+            for line in wanted
+              assign want = line | strip
+              if want == blank
+                continue
+              endif
+              assign want_down = want | downcase
+              for v in vendors
+                assign v_down = v | downcase
+                if v_down == want_down
+                  assign ordered = ordered | append: v | append: '^^'
+                  break
+                endif
+              endfor
+            endfor
+            assign has_featured = false
+            if ordered != blank
+              assign has_featured = true
+            endif
+            if has_featured == false or section.settings.show_others
+              assign ordered_list = ordered | split: '^^'
+              for entry in by_size
+                assign v = entry | split: '~~' | last
+                unless ordered_list contains v
+                  assign ordered = ordered | append: v | append: '^^'
+                endunless
+              endfor
+            endif
+            assign row_vendors = ordered | split: '^^'
+            assign show_count = false
+            if src.products_count <= 250
+              assign show_count = true
+            endif
+          -%}
+          {%- for v in row_vendors limit: max_rows -%}
+            {%- liquid
+              assign set_cards = all_cards | where: 'vendor', v
+              if vendor_filter
+                assign v_enc = v | url_encode
+                assign view_all = src.url | append: '?filter.p.vendor=' | append: v_enc
+              else
+                assign view_all = v | url_for_vendor
+              endif
+              assign row_count = ''
+              if show_count
+                assign row_count = set_cards.size
+              endif
+            -%}
+            {%- capture row_cards -%}
+              {%- for product in set_cards limit: per_row -%}
+                <div class="hz-rail__item flex">{% render 'tcg-home-card', product: product, meta_type_only: true, view_label: section.settings.view_label %}</div>
+              {%- endfor -%}
+            {%- endcapture -%}
+            {% render 'tcg-set-row', title: v, count: row_count, count_label: section.settings.count_label, link: view_all, link_label: view_all_label, cards: row_cards, cols: cols, uid: forloop.index %}
+          {%- endfor -%}
+        {%- endunless -%}
+      {%- endpaginate -%}
+    {%- endif -%}
+  {%- else -%}
+    {%- assign row_blocks = section.blocks | where: 'type', 'set_row' -%}
+    {%- for block in row_blocks -%}
+      {%- liquid
+        assign b_coll = block.settings.collection
+        assign b_title = block.settings.title
+        if b_title == blank and b_coll != blank
+          assign b_title = b_coll.title
+        endif
+        assign b_limit = block.settings.limit | default: per_row
+      -%}
+      {%- if b_coll != blank and b_coll.products_count > 0 -%}
+        {%- capture row_cards -%}
+          {%- for product in b_coll.products limit: b_limit -%}
+            <div class="hz-rail__item flex">{% render 'tcg-home-card', product: product, meta_type_only: true, view_label: section.settings.view_label %}</div>
+          {%- endfor -%}
+        {%- endcapture -%}
+        {% render 'tcg-set-row', title: b_title, count: b_coll.products_count, count_label: section.settings.count_label, link: b_coll.url, link_label: view_all_label, cards: row_cards, cols: cols, uid: block.id, attrs: block.shopify_attributes %}
+      {%- elsif request.design_mode -%}
+        <div class="rounded-[16px] border border-dashed border-white/25 p-[20px] text-[14px] text-hz-cool" {{ block.shopify_attributes }}>
+          <strong class="text-white">{{ b_title | default: 'Set row' }}</strong> — {% if b_coll == blank %}pick a collection for this row.{% else %}this collection has no cards yet, so the row is hidden from shoppers.{% endif %}
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if rows_html != blank -%}
+<section class="tcg-scope hz relative"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor }}"{% endif %}>
+  {% render 'tcg-home-glow', glow: section.settings.glow %}
+  <div class="hz-wrap flex flex-col items-stretch gap-[36px] md:gap-[48px] {{ pad_class }}">
+    {%- if section.settings.heading != blank or section.settings.eyebrow != blank -%}
+      {% render 'tcg-home-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, text: section.settings.text, heading_class: 'uppercase' %}
+    {%- endif -%}
+    {{ rows_html }}
+  </div>
+</section>
+{%- elsif request.design_mode -%}
+<section class="tcg-scope hz relative">
+  <div class="hz-wrap py-[28px]">
+    <p class="rounded-[16px] border border-dashed border-white/25 p-[20px] text-[14px] text-hz-cool"><strong class="text-white">Browse by set</strong> — no cards to show here yet.{% if mode == 'auto' %} It groups {% if section.settings.collection != blank %}the chosen collection{% else %}this page's collection{% endif %} by set and hides itself on page 2+ and while filters are on.{% else %} Add a "Set row" block and pick a collection.{% endif %}</p>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "TCG — Browse by set",
+  "class": "tcg-home-section",
+  "enabled_on": { "templates": ["collection", "index", "page"] },
+  "settings": [
+    { "type": "select", "id": "glow", "label": "Background glow", "options": [ { "value": "none", "label": "None" }, { "value": "left-purple", "label": "Purple, left" }, { "value": "left-pink", "label": "Pink, left" }, { "value": "right-blue", "label": "Blue, right" }, { "value": "right-gold", "label": "Gold, right" } ], "default": "none" },
+    { "type": "text", "id": "eyebrow", "label": "Eyebrow", "default": "BROWSE BY SET" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "SHOP BY SET." },
+    { "type": "textarea", "id": "text", "label": "Text", "default": "Scroll through each set and find the cards you need." },
+    {
+      "type": "select", "id": "mode", "label": "Rows",
+      "options": [
+        { "value": "auto", "label": "Automatic: one row per set" },
+        { "value": "blocks", "label": "Hand-picked: one row per \"Set row\" block" }
+      ],
+      "default": "auto",
+      "info": "Automatic sorts cards by their set (the Vendor SortSwift fills in), so new sets appear by themselves."
+    },
+    { "type": "header", "content": "Automatic rows" },
+    { "type": "collection", "id": "collection", "label": "Collection (optional)", "info": "Leave empty to use the collection of the page this section is on (e.g. Commons)." },
+    { "type": "textarea", "id": "featured_sets", "label": "Sets to show first (optional)", "info": "One set per line, spelled like the product's Vendor, e.g. SV: Prismatic Evolutions. Empty: biggest sets first." },
+    { "type": "checkbox", "id": "show_others", "label": "After those, also show the other sets", "default": true },
+    { "type": "range", "id": "max_rows", "label": "Number of rows", "min": 1, "max": 20, "step": 1, "default": 6 },
+    { "type": "header", "content": "Rows" },
+    { "type": "range", "id": "per_row", "label": "Cards per row", "min": 4, "max": 24, "step": 1, "default": 12 },
+    { "type": "range", "id": "cols", "label": "Cards visible at once on desktop", "min": 3, "max": 6, "step": 1, "default": 4 },
+    { "type": "text", "id": "count_label", "label": "Card count label", "default": "cards", "info": "Shown next to each set name, e.g. 12 cards." },
+    { "type": "text", "id": "view_all_label", "label": "\"View all\" label", "default": "View all" },
+    { "type": "text", "id": "view_label", "label": "Card button label", "default": "View Product" },
+    { "type": "text", "id": "anchor", "label": "Anchor id (optional)" },
+    { "type": "select", "id": "padding", "label": "Spacing", "options": [ { "value": "normal", "label": "Normal" }, { "value": "tight", "label": "Tight top" } ], "default": "normal" },
+    { "type": "checkbox", "id": "hide_parallax", "label": "Hide parallax background", "info": "Shows the normal animated site background in this section instead of the parallax image (Theme settings → TCG Hitz — background & images).", "default": false }
+  ],
+  "blocks": [
+    {
+      "type": "set_row",
+      "name": "Set row",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection", "info": "Make an automated collection per set: Vendor is equal to the set name." },
+        { "type": "text", "id": "title", "label": "Title (optional)", "info": "Defaults to the collection's title." },
+        { "type": "range", "id": "limit", "label": "Cards in this row", "min": 4, "max": 24, "step": 1, "default": 12 }
+      ]
+    }
+  ],
+  "presets": [ { "name": "TCG — Browse by set" } ]
+}
+{% endschema %}
