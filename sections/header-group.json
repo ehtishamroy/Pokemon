@@ -60,14 +60,6 @@
             "link": "shopify://collections/magic-cards"
           }
         },
-        "mega_item_KAFqND": {
-          "type": "mega_item",
-          "settings": {
-            "title": "Commons",
-            "subtitle": "Rare",
-            "link": "shopify://collections/commons"
-          }
-        },
         "nav_mystery": {
           "type": "nav_link",
           "settings": {
@@ -120,7 +112,6 @@
         "mega_slabs",
         "mega_sealed",
         "mega_item_6JFMn6",
-        "mega_item_KAFqND",
         "nav_mystery",
         "nav_slabs",
         "nav_vending",
@@ -130,7 +121,7 @@
       "settings": {
         "logo": "shopify://shop_images/Untitled_design_1_1295d3b0-ed0e-4793-af06-f5fd432865f1.png",
         "mega_label": "Cards",
-        "mega_link": "/collections/all",
+        "mega_link": "/collections/all?sort_by=price-descending",
         "show_account": true
       }
     }

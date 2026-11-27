@@ -62,7 +62,8 @@
 
 {%- capture rows_html -%}
   {%- if mode == 'auto' -%}
-    {%- if src != blank and src.products_count > 0 -%}
+    {%- assign min_cards = section.settings.min_cards | default: 1 -%}
+    {%- if src != blank and src.products_count > 0 and src.products_count >= min_cards -%}
       {%- paginate src.products by 250 -%}
         {%- unless paginate.current_page > 1 or filtering -%}
           {%- liquid
@@ -183,7 +184,7 @@
 {%- elsif request.design_mode -%}
 <section class="tcg-scope hz relative">
   <div class="hz-wrap py-[28px]">
-    <p class="rounded-[16px] border border-dashed border-white/25 p-[20px] text-[14px] text-hz-cool"><strong class="text-white">Browse by set</strong> — no cards to show here yet.{% if mode == 'auto' %} It groups {% if section.settings.collection != blank %}the chosen collection{% else %}this page's collection{% endif %} by set and hides itself on page 2+ and while filters are on.{% else %} Add a "Set row" block and pick a collection.{% endif %}</p>
+    <p class="rounded-[16px] border border-dashed border-white/25 p-[20px] text-[14px] text-hz-cool"><strong class="text-white">Browse by set</strong> — no cards to show here yet.{% if mode == 'auto' %} It groups {% if section.settings.collection != blank %}the chosen collection{% else %}this page's collection{% endif %} by set and hides itself on page 2+, while filters are on, and on collections with fewer cards than the "at least" setting.{% else %} Add a "Set row" block and pick a collection.{% endif %}</p>
   </div>
 </section>
 {%- endif -%}
@@ -212,6 +213,7 @@
     { "type": "textarea", "id": "featured_sets", "label": "Sets to show first (optional)", "info": "One set per line, spelled like the product's Vendor, e.g. SV: Prismatic Evolutions. Empty: biggest sets first." },
     { "type": "checkbox", "id": "show_others", "label": "After those, also show the other sets", "default": true },
     { "type": "range", "id": "max_rows", "label": "Number of rows", "min": 1, "max": 20, "step": 1, "default": 6 },
+    { "type": "range", "id": "min_cards", "label": "Only show when the collection has at least", "min": 1, "max": 100, "step": 1, "default": 1, "info": "Number of cards. Hides the rows on small collections (e.g. a page with 3 slabs) where they would just repeat the grid." },
     { "type": "header", "content": "Rows" },
     { "type": "range", "id": "per_row", "label": "Cards per row", "min": 4, "max": 24, "step": 1, "default": 12 },
     { "type": "range", "id": "cols", "label": "Cards visible at once on desktop", "min": 3, "max": 6, "step": 1, "default": 4 },

@@ -9,6 +9,28 @@
  */
 {
   "sections": {
+    "set_rows": {
+      "type": "tcg-set-rows",
+      "settings": {
+        "glow": "none",
+        "eyebrow": "BROWSE BY SET",
+        "heading": "TOP CARDS BY SET.",
+        "text": "Highest value first. Scroll each set, or use the Set filter below to see every card.",
+        "mode": "auto",
+        "featured_sets": "",
+        "show_others": true,
+        "max_rows": 8,
+        "min_cards": 20,
+        "per_row": 12,
+        "cols": 4,
+        "count_label": "cards",
+        "view_all_label": "View all",
+        "view_label": "View Product",
+        "anchor": "sets",
+        "padding": "tight",
+        "hide_parallax": false
+      }
+    },
     "tcg_collection": {
       "type": "tcg_main_collection",
       "blocks": {
@@ -64,6 +86,7 @@
     }
   },
   "order": [
+    "set_rows",
     "tcg_collection"
   ]
 }
