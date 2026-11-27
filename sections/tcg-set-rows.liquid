@@ -72,15 +72,24 @@
 
             comment
               Order: "Sets to show first" (exact names, one per line), then (optionally) every
-              other set, most cards first. Sort key = 100000 - count so a plain sort puts big sets first.
+              other set, most cards first (or, with "Follow the card sort", in the order the cards come).
+              Sort key = 100000 - count so a plain sort puts big sets first.
             endcomment
             assign keyed = ''
             for v in vendors
               if v == blank
                 continue
               endif
-              assign n = all_cards | where: 'vendor', v | size
-              assign key = 100000 | minus: n
+              if section.settings.row_order == 'cards'
+                comment
+                  Same order as the collection's sort (e.g. price high-to-low): the set of the
+                  first card comes first. vendors is already in that order (uniq keeps first seen).
+                endcomment
+                assign key = 100000 | plus: forloop.index
+              else
+                assign n = all_cards | where: 'vendor', v | size
+                assign key = 100000 | minus: n
+              endif
               assign keyed = keyed | append: key | append: '~~' | append: v | append: '^^'
             endfor
             assign by_size = keyed | split: '^^' | sort
@@ -212,6 +221,15 @@
     { "type": "collection", "id": "collection", "label": "Collection (optional)", "info": "Leave empty to use the collection of the page this section is on (e.g. Commons)." },
     { "type": "textarea", "id": "featured_sets", "label": "Sets to show first (optional)", "info": "One set per line, spelled like the product's Vendor, e.g. SV: Prismatic Evolutions. Empty: biggest sets first." },
     { "type": "checkbox", "id": "show_others", "label": "After those, also show the other sets", "default": true },
+    {
+      "type": "select", "id": "row_order", "label": "Order of the other sets",
+      "options": [
+        { "value": "size", "label": "Most cards first" },
+        { "value": "cards", "label": "Follow the card sort (e.g. most valuable card first)" }
+      ],
+      "default": "size",
+      "info": "\"Follow the card sort\" uses the collection's sort order from Shopify admin, e.g. Highest price."
+    },
     { "type": "range", "id": "max_rows", "label": "Number of rows", "min": 1, "max": 20, "step": 1, "default": 6 },
     { "type": "range", "id": "min_cards", "label": "Only show when the collection has at least", "min": 1, "max": 100, "step": 1, "default": 1, "info": "Number of cards. Hides the rows on small collections (e.g. a page with 3 slabs) where they would just repeat the grid." },
     { "type": "header", "content": "Rows" },

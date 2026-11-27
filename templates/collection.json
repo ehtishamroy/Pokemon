@@ -19,6 +19,7 @@
         "mode": "auto",
         "featured_sets": "",
         "show_others": true,
+        "row_order": "cards",
         "max_rows": 8,
         "min_cards": 20,
         "per_row": 12,
