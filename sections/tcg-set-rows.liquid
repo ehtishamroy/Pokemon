@@ -205,7 +205,7 @@
         {% render 'tcg-home-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, text: section.settings.text, heading_class: 'uppercase' %}
         {%- if section.settings.jump_label != blank -%}
           {%- assign jump_link = '#' | append: end_id -%}
-          <div class="shrink-0">{% render 'tcg-home-button', label: section.settings.jump_label, link: jump_link, kind: 'outline' %}</div>
+          <div class="shrink-0" data-hz-jump>{% render 'tcg-home-button', label: section.settings.jump_label, link: jump_link, kind: 'outline' %}</div>
         {%- endif -%}
       </div>
     {%- endif -%}

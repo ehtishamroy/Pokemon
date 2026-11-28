@@ -507,6 +507,22 @@ document.querySelectorAll('[data-tabs]').forEach((wrap) => {
   document.addEventListener('shopify:section:load', run);
 })();
 
+/* "See all cards" button (sections/tcg-set-rows.liquid, [data-hz-jump]): scroll to the card grid
+   below the sticky header. Done in JS because the theme's smooth-scroll setup makes plain
+   #anchor jumps unreliable. */
+document.addEventListener('click', (e) => {
+  const a = e.target.closest('[data-hz-jump] a[href^="#"]');
+  if (!a) return;
+  const target = document.getElementById(a.getAttribute('href').slice(1));
+  if (!target) return;
+  e.preventDefault();
+  const header = document.querySelector('header.sticky, header');
+  const offset = (header ? header.getBoundingClientRect().height : 0) + 16;
+  const top = target.getBoundingClientRect().top + window.scrollY - offset;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  window.scrollTo({ top: Math.max(0, top), behavior: reduce ? 'auto' : 'smooth' });
+});
+
 /* Homepage fade-in on scroll: [data-hz-reveal] elements fade/slide up once as they enter
    the viewport. Skipped (content shown at once) for reduced motion, the theme editor,
    and browsers without IntersectionObserver. Styles: assets/tailwind-input.css (hz-reveal). */
