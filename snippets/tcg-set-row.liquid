@@ -3,9 +3,10 @@
   link and arrow buttons, then a horizontal scroll-snap rail of cards. Swipe on phones; the
   arrows (assets/tcg.js → initHzRail) show on desktop only when the row overflows.
   Params: title, count (optional), count_label, link, link_label, cards (rendered
-  .hz-rail__item elements), cols (cards visible on desktop), uid, attrs (block.shopify_attributes).
+  .hz-rail__item elements), cols (cards visible on desktop), uid, attrs (block.shopify_attributes),
+  row_class ('hz-set-row--more' hides the row on phones).
 {%- endcomment -%}
-<div class="relative flex flex-col gap-[16px] md:gap-[20px]" data-hz-rail-root {{ attrs }}>
+<div class="relative flex flex-col gap-[16px] md:gap-[20px] {{ row_class }}" data-hz-rail-root {{ attrs }}>
   <div class="flex items-end justify-between gap-[16px]" data-hz-reveal>
     <div class="flex min-w-0 flex-col gap-[4px]">
       <h3 class="font-display text-[22px] uppercase leading-[1.15] text-white md:text-[28px]">{{ title }}</h3>

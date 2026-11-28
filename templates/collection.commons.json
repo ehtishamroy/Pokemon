@@ -82,11 +82,13 @@
         "featured_sets": "",
         "show_others": true,
         "max_rows": 8,
+        "mobile_rows": 4,
         "per_row": 12,
         "cols": 4,
         "count_label": "cards",
         "view_all_label": "View all",
         "view_label": "View Product",
+        "jump_label": "See all commons",
         "anchor": "sets",
         "padding": "normal",
         "hide_parallax": false

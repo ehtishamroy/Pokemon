@@ -28,14 +28,6 @@
             "link": "shopify://collections/pokemon-cards"
           }
         },
-        "mega_singles": {
-          "type": "mega_item",
-          "settings": {
-            "title": "Singles",
-            "subtitle": "Raw cards, real photos",
-            "link": "shopify://collections/trading-cards-all-singles"
-          }
-        },
         "mega_slabs": {
           "type": "mega_item",
           "settings": {
@@ -108,7 +100,6 @@
       },
       "block_order": [
         "mega_mystery",
-        "mega_singles",
         "mega_slabs",
         "mega_sealed",
         "mega_item_6JFMn6",

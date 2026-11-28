@@ -22,6 +22,8 @@
   assign max_rows = section.settings.max_rows | default: 6
   assign cols = section.settings.cols | default: 4
   assign view_all_label = section.settings.view_all_label | default: 'View all'
+  assign mobile_rows = section.settings.mobile_rows | default: 0
+  assign end_id = section.id | append: '-all'
   assign src = section.settings.collection
   if src == blank
     assign src = collection
@@ -148,13 +150,20 @@
                 <div class="hz-rail__item flex">{% render 'tcg-home-card', product: product, meta_type_only: true, view_label: section.settings.view_label %}</div>
               {%- endfor -%}
             {%- endcapture -%}
-            {% render 'tcg-set-row', title: v, count: row_count, count_label: section.settings.count_label, link: view_all, link_label: view_all_label, cards: row_cards, cols: cols, uid: forloop.index %}
+            {%- liquid
+              assign row_class = ''
+              if mobile_rows > 0 and forloop.index > mobile_rows
+                assign row_class = 'hz-set-row--more'
+              endif
+            -%}
+            {% render 'tcg-set-row', title: v, count: row_count, count_label: section.settings.count_label, link: view_all, link_label: view_all_label, cards: row_cards, cols: cols, uid: forloop.index, row_class: row_class %}
           {%- endfor -%}
         {%- endunless -%}
       {%- endpaginate -%}
     {%- endif -%}
   {%- else -%}
     {%- assign row_blocks = section.blocks | where: 'type', 'set_row' -%}
+    {%- assign shown = 0 -%}
     {%- for block in row_blocks -%}
       {%- liquid
         assign b_coll = block.settings.collection
@@ -170,7 +179,14 @@
             <div class="hz-rail__item flex">{% render 'tcg-home-card', product: product, meta_type_only: true, view_label: section.settings.view_label %}</div>
           {%- endfor -%}
         {%- endcapture -%}
-        {% render 'tcg-set-row', title: b_title, count: b_coll.products_count, count_label: section.settings.count_label, link: b_coll.url, link_label: view_all_label, cards: row_cards, cols: cols, uid: block.id, attrs: block.shopify_attributes %}
+        {%- liquid
+          assign shown = shown | plus: 1
+          assign row_class = ''
+          if mobile_rows > 0 and shown > mobile_rows
+            assign row_class = 'hz-set-row--more'
+          endif
+        -%}
+        {% render 'tcg-set-row', title: b_title, count: b_coll.products_count, count_label: section.settings.count_label, link: b_coll.url, link_label: view_all_label, cards: row_cards, cols: cols, uid: block.id, attrs: block.shopify_attributes, row_class: row_class %}
       {%- elsif request.design_mode -%}
         <div class="rounded-[16px] border border-dashed border-white/25 p-[20px] text-[14px] text-hz-cool" {{ block.shopify_attributes }}>
           <strong class="text-white">{{ b_title | default: 'Set row' }}</strong> — {% if b_coll == blank %}pick a collection for this row.{% else %}this collection has no cards yet, so the row is hidden from shoppers.{% endif %}
@@ -184,11 +200,19 @@
 <section class="tcg-scope hz relative"{% if section.settings.anchor != blank %} id="{{ section.settings.anchor }}"{% endif %}>
   {% render 'tcg-home-glow', glow: section.settings.glow %}
   <div class="hz-wrap flex flex-col items-stretch gap-[36px] md:gap-[48px] {{ pad_class }}">
-    {%- if section.settings.heading != blank or section.settings.eyebrow != blank -%}
-      {% render 'tcg-home-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, text: section.settings.text, heading_class: 'uppercase' %}
+    {%- if section.settings.heading != blank or section.settings.eyebrow != blank or section.settings.jump_label != blank -%}
+      <div class="flex w-full flex-col items-start justify-between gap-[20px] md:flex-row md:items-end">
+        {% render 'tcg-home-heading', eyebrow: section.settings.eyebrow, heading: section.settings.heading, text: section.settings.text, heading_class: 'uppercase' %}
+        {%- if section.settings.jump_label != blank -%}
+          {%- assign jump_link = '#' | append: end_id -%}
+          <div class="shrink-0">{% render 'tcg-home-button', label: section.settings.jump_label, link: jump_link, kind: 'outline' %}</div>
+        {%- endif -%}
+      </div>
     {%- endif -%}
     {{ rows_html }}
   </div>
+  {%- comment -%} "See all cards" lands here: the start of the next section (the full card grid). {%- endcomment -%}
+  <span id="{{ end_id }}" class="hz-set-end" aria-hidden="true"></span>
 </section>
 {%- elsif request.design_mode -%}
 <section class="tcg-scope hz relative">
@@ -231,6 +255,7 @@
       "info": "\"Follow the card sort\" uses the collection's sort order from Shopify admin, e.g. Highest price."
     },
     { "type": "range", "id": "max_rows", "label": "Number of rows", "min": 1, "max": 20, "step": 1, "default": 6 },
+    { "type": "range", "id": "mobile_rows", "label": "Rows on phones (0 = all)", "min": 0, "max": 10, "step": 1, "default": 0, "info": "Fewer rows on phones gets shoppers to the full card list faster. Applies to both modes." },
     { "type": "range", "id": "min_cards", "label": "Only show when the collection has at least", "min": 1, "max": 100, "step": 1, "default": 1, "info": "Number of cards. Hides the rows on small collections (e.g. a page with 3 slabs) where they would just repeat the grid." },
     { "type": "header", "content": "Rows" },
     { "type": "range", "id": "per_row", "label": "Cards per row", "min": 4, "max": 24, "step": 1, "default": 12 },
@@ -238,6 +263,7 @@
     { "type": "text", "id": "count_label", "label": "Card count label", "default": "cards", "info": "Shown next to each set name, e.g. 12 cards." },
     { "type": "text", "id": "view_all_label", "label": "\"View all\" label", "default": "View all" },
     { "type": "text", "id": "view_label", "label": "Card button label", "default": "View Product" },
+    { "type": "text", "id": "jump_label", "label": "\"See all\" button label", "default": "See all cards", "info": "Button next to the heading that jumps to whatever comes after this section (e.g. the full card grid). Empty: no button." },
     { "type": "text", "id": "anchor", "label": "Anchor id (optional)" },
     { "type": "select", "id": "padding", "label": "Spacing", "options": [ { "value": "normal", "label": "Normal" }, { "value": "tight", "label": "Tight top" } ], "default": "normal" },
     { "type": "checkbox", "id": "hide_parallax", "label": "Hide parallax background", "info": "Shows the normal animated site background in this section instead of the parallax image (Theme settings → TCG Hitz — background & images).", "default": false }

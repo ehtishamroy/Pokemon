@@ -649,6 +649,8 @@
   @media (min-width: 640px) { .hz-set-rail { --hz-cols: 2.3; } }
   @media (min-width: 900px) { .hz-set-rail { --hz-cols: 3; } }
   @media (min-width: 1200px) { .hz-set-rail { --hz-cols: var(--hz-desktop, 4); } }
+  @media (max-width: 767px) { .hz .hz-set-row--more { display: none !important; } }  /* rows past "Rows on phones" */
+  .hz-set-end { display: block; scroll-margin-top: 96px; }  /* "See all cards" target, clear of the sticky header */
 
   /* ---------------------------------------------------------------------
      Homepage motion: hover effects, idle float, fade-in on scroll
